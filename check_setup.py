@@ -11,3 +11,6 @@ print("NumPy version:", np.__version__)
 print("Pydantic version:", pydantic.__version__)
 
 print("Environment is ready!")
+
+
+
