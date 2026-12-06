@@ -1,0 +1,108 @@
+{
+  "random_seed": 42,
+  "target_proportions": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "sizes": {
+    "train": 1737,
+    "validation": 372,
+    "test": 372
+  },
+  "actual_proportions": {
+    "train": 0.7001209189842805,
+    "validation": 0.14993954050785974,
+    "test": 0.14993954050785974
+  },
+  "category_distributions": {
+    "train": {
+      "ACCOUNTANT": 83,
+      "ADVOCATE": 83,
+      "AGRICULTURE": 43,
+      "APPAREL": 68,
+      "ARTS": 72,
+      "AUTOMOBILE": 25,
+      "AVIATION": 81,
+      "BANKING": 81,
+      "BPO": 15,
+      "BUSINESS-DEVELOPMENT": 83,
+      "CHEF": 83,
+      "CONSTRUCTION": 78,
+      "CONSULTANT": 81,
+      "DESIGNER": 75,
+      "DIGITAL-MEDIA": 67,
+      "ENGINEERING": 83,
+      "FINANCE": 82,
+      "FITNESS": 82,
+      "HEALTHCARE": 81,
+      "HR": 77,
+      "INFORMATION-TECHNOLOGY": 84,
+      "PUBLIC-RELATIONS": 78,
+      "SALES": 81,
+      "TEACHER": 71
+    },
+    "validation": {
+      "ACCOUNTANT": 17,
+      "ADVOCATE": 17,
+      "AGRICULTURE": 11,
+      "APPAREL": 15,
+      "ARTS": 16,
+      "AUTOMOBILE": 6,
+      "AVIATION": 17,
+      "BANKING": 17,
+      "BPO": 4,
+      "BUSINESS-DEVELOPMENT": 18,
+      "CHEF": 17,
+      "CONSTRUCTION": 17,
+      "CONSULTANT": 17,
+      "DESIGNER": 16,
+      "DIGITAL-MEDIA": 15,
+      "ENGINEERING": 17,
+      "FINANCE": 17,
+      "FITNESS": 17,
+      "HEALTHCARE": 17,
+      "HR": 16,
+      "INFORMATION-TECHNOLOGY": 18,
+      "PUBLIC-RELATIONS": 17,
+      "SALES": 17,
+      "TEACHER": 16
+    },
+    "test": {
+      "ACCOUNTANT": 18,
+      "ADVOCATE": 18,
+      "AGRICULTURE": 9,
+      "APPAREL": 14,
+      "ARTS": 15,
+      "AUTOMOBILE": 5,
+      "AVIATION": 18,
+      "BANKING": 17,
+      "BPO": 3,
+      "BUSINESS-DEVELOPMENT": 18,
+      "CHEF": 18,
+      "CONSTRUCTION": 17,
+      "CONSULTANT": 17,
+      "DESIGNER": 16,
+      "DIGITAL-MEDIA": 14,
+      "ENGINEERING": 18,
+      "FINANCE": 18,
+      "FITNESS": 18,
+      "HEALTHCARE": 17,
+      "HR": 17,
+      "INFORMATION-TECHNOLOGY": 18,
+      "PUBLIC-RELATIONS": 16,
+      "SALES": 18,
+      "TEACHER": 15
+    }
+  },
+  "group_overlap": {
+    "train_validation": 0,
+    "train_test": 0,
+    "validation_test": 0
+  },
+  "stratification": {
+    "first_split": true,
+    "second_split": true,
+    "note": "Group-level stratification is disabled only when class counts are too small for a valid split."
+  }
+}

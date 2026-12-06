@@ -1,0 +1,90 @@
+{
+  "dataset_path": "datasets\\raw\\Resume\\Resume.csv",
+  "original_rows": 2484,
+  "columns": [
+    "ID",
+    "Resume_str",
+    "Resume_html",
+    "Category"
+  ],
+  "text_column": "Resume_str",
+  "target_column": "Category",
+  "missing_values": {
+    "ID": 0,
+    "Resume_str": 0,
+    "Resume_html": 0,
+    "Category": 0
+  },
+  "empty_resume_rows": 1,
+  "empty_label_rows": 0,
+  "number_of_categories": 24,
+  "category_distribution": {
+    "ACCOUNTANT": 118,
+    "ADVOCATE": 118,
+    "AGRICULTURE": 63,
+    "APPAREL": 97,
+    "ARTS": 103,
+    "AUTOMOBILE": 36,
+    "AVIATION": 117,
+    "BANKING": 115,
+    "BPO": 22,
+    "BUSINESS-DEVELOPMENT": 120,
+    "CHEF": 118,
+    "CONSTRUCTION": 112,
+    "CONSULTANT": 115,
+    "DESIGNER": 107,
+    "DIGITAL-MEDIA": 96,
+    "ENGINEERING": 118,
+    "FINANCE": 118,
+    "FITNESS": 117,
+    "HEALTHCARE": 115,
+    "HR": 110,
+    "INFORMATION-TECHNOLOGY": 120,
+    "PUBLIC-RELATIONS": 111,
+    "SALES": 116,
+    "TEACHER": 102
+  },
+  "exact_duplicate_rows_beyond_first": 2,
+  "exact_duplicate_groups": 2,
+  "conflicting_label_duplicate_groups": 0,
+  "resume_length_characters": {
+    "minimum": 21,
+    "median": 5886.5,
+    "mean": 6295.3087761674715,
+    "maximum": 38842
+  },
+  "class_imbalance": {
+    "largest_to_smallest_ratio": 5.454545454545454,
+    "warning": true
+  },
+  "possible_label_leakage": {
+    "category_phrase_mentions": {
+      "ACCOUNTANT": 201,
+      "ADVOCATE": 162,
+      "AGRICULTURE": 36,
+      "APPAREL": 72,
+      "ARTS": 974,
+      "AUTOMOBILE": 46,
+      "AVIATION": 123,
+      "BANKING": 232,
+      "BPO": 26,
+      "BUSINESS-DEVELOPMENT": 0,
+      "CHEF": 131,
+      "CONSTRUCTION": 318,
+      "CONSULTANT": 488,
+      "DESIGNER": 221,
+      "DIGITAL-MEDIA": 0,
+      "ENGINEERING": 444,
+      "FINANCE": 477,
+      "FITNESS": 154,
+      "HEALTHCARE": 282,
+      "HR": 1800,
+      "INFORMATION-TECHNOLOGY": 0,
+      "PUBLIC-RELATIONS": 0,
+      "SALES": 1328,
+      "TEACHER": 268
+    },
+    "note": "A category phrase in a resume may be legitimate job history; this is a warning, not proof of leakage."
+  },
+  "privacy_warning": "Resume text may contain names, contact details and demographic data. No resume text or contact value is stored in this report."
+}

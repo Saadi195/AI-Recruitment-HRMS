@@ -2,5 +2,10 @@
 __pycache__/
 .pytest_cache/
 *.py[cod]
+datasets/raw/
 datasets/processed/
+datasets/splits/
+models/*.joblib
+models/smoke/
+evaluation/smoke/
 
