@@ -660,6 +660,6 @@
     "TEACHER"
   ],
   "model": "random_forest",
-  "prediction_time_seconds": 0.8551262999972096,
+  "prediction_time_seconds": 2.5649064000026556,
   "selection_was_based_on": "validation_macro_f1_only"
 }

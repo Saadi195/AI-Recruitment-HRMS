@@ -660,8 +660,8 @@
       "SALES",
       "TEACHER"
     ],
-    "training_time_seconds": 6.6684559999994235,
-    "prediction_time_seconds": 0.5621223999914946
+    "training_time_seconds": 15.994881200007512,
+    "prediction_time_seconds": 2.403774099992006
   },
   "logistic_regression": {
     "accuracy": 0.6370967741935484,
@@ -1324,8 +1324,8 @@
       "SALES",
       "TEACHER"
     ],
-    "training_time_seconds": 8.505927699996391,
-    "prediction_time_seconds": 0.48865090000617784
+    "training_time_seconds": 24.5597878999979,
+    "prediction_time_seconds": 1.9019332000025315
   },
   "linear_svm": {
     "accuracy": 0.7123655913978495,
@@ -1988,8 +1988,8 @@
       "SALES",
       "TEACHER"
     ],
-    "training_time_seconds": 7.021739899995737,
-    "prediction_time_seconds": 0.5243664000008721
+    "training_time_seconds": 19.69897040000069,
+    "prediction_time_seconds": 1.929752500000177
   },
   "random_forest": {
     "accuracy": 0.7365591397849462,
@@ -2652,7 +2652,7 @@
       "SALES",
       "TEACHER"
     ],
-    "training_time_seconds": 10.57223890000023,
-    "prediction_time_seconds": 0.82301429999643
+    "training_time_seconds": 24.338159299994004,
+    "prediction_time_seconds": 2.287607600010233
   }
 }
