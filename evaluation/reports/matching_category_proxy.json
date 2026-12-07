@@ -1,0 +1,120 @@
+{
+  "label": "PROXY EXPERIMENT: 'relevant' means the resume's dataset CATEGORY equals the job family. This is not suitability.",
+  "resumes": 372,
+  "split": "validation (the test split is not touched)",
+  "seconds": 189.6,
+  "methods": {
+    "tfidf": {
+      "mean_precision@10": 0.48,
+      "mean_ndcg@10": 0.488,
+      "per_job": {
+        "chef_de_partie": {
+          "precision@10": 0.7,
+          "ndcg@10": 0.767,
+          "chance_precision": 0.046
+        },
+        "data_scientist": {
+          "precision@10": 0.2,
+          "ndcg@10": 0.152,
+          "chance_precision": 0.046
+        },
+        "graphic_designer": {
+          "precision@10": 0.5,
+          "ndcg@10": 0.543,
+          "chance_precision": 0.043
+        },
+        "hr_specialist": {
+          "precision@10": 0.9,
+          "ndcg@10": 0.905,
+          "chance_precision": 0.043
+        },
+        "network_engineer": {
+          "precision@10": 0.5,
+          "ndcg@10": 0.409,
+          "chance_precision": 0.048
+        },
+        "python_developer": {
+          "precision@10": 0.2,
+          "ndcg@10": 0.159,
+          "chance_precision": 0.048
+        },
+        "registered_nurse": {
+          "precision@10": 0.5,
+          "ndcg@10": 0.593,
+          "chance_precision": 0.046
+        },
+        "sales_executive": {
+          "precision@10": 0.2,
+          "ndcg@10": 0.188,
+          "chance_precision": 0.046
+        },
+        "secondary_teacher": {
+          "precision@10": 0.5,
+          "ndcg@10": 0.633,
+          "chance_precision": 0.043
+        },
+        "staff_accountant": {
+          "precision@10": 0.6,
+          "ndcg@10": 0.534,
+          "chance_precision": 0.046
+        }
+      }
+    },
+    "semantic": {
+      "mean_precision@10": 0.5,
+      "mean_ndcg@10": 0.485,
+      "per_job": {
+        "chef_de_partie": {
+          "precision@10": 0.6,
+          "ndcg@10": 0.727,
+          "chance_precision": 0.046
+        },
+        "data_scientist": {
+          "precision@10": 0.1,
+          "ndcg@10": 0.073,
+          "chance_precision": 0.046
+        },
+        "graphic_designer": {
+          "precision@10": 0.6,
+          "ndcg@10": 0.54,
+          "chance_precision": 0.043
+        },
+        "hr_specialist": {
+          "precision@10": 0.8,
+          "ndcg@10": 0.788,
+          "chance_precision": 0.043
+        },
+        "network_engineer": {
+          "precision@10": 0.6,
+          "ndcg@10": 0.501,
+          "chance_precision": 0.048
+        },
+        "python_developer": {
+          "precision@10": 0.2,
+          "ndcg@10": 0.159,
+          "chance_precision": 0.048
+        },
+        "registered_nurse": {
+          "precision@10": 0.5,
+          "ndcg@10": 0.404,
+          "chance_precision": 0.046
+        },
+        "sales_executive": {
+          "precision@10": 0.4,
+          "ndcg@10": 0.363,
+          "chance_precision": 0.046
+        },
+        "secondary_teacher": {
+          "precision@10": 0.6,
+          "ndcg@10": 0.624,
+          "chance_precision": 0.043
+        },
+        "staff_accountant": {
+          "precision@10": 0.6,
+          "ndcg@10": 0.675,
+          "chance_precision": 0.046
+        }
+      }
+    }
+  }
+}

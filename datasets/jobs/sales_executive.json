@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "job_id": "sales_executive",
+  "title": "Sales Executive",
+  "description": "Win and grow business customers.",
+  "source": "team_written",
+  "provenance_note": "Written for this project (drafted with an AI coding assistant, to be reviewed by the team). Not a real vacancy.",
+  "job_family": "SALES",
+  "requirements": [
+    {
+      "requirement_id": "R1",
+      "kind": "responsibility",
+      "priority": "required",
+      "text": "Meeting sales targets and generating new business"
+    },
+    {
+      "requirement_id": "R2",
+      "kind": "responsibility",
+      "priority": "required",
+      "text": "Building long-term relationships with business clients"
+    },
+    {
+      "requirement_id": "R3",
+      "kind": "responsibility",
+      "priority": "required",
+      "text": "Negotiating and closing deals"
+    },
+    {
+      "requirement_id": "R4",
+      "kind": "experience",
+      "priority": "required",
+      "text": "At least 2 years of sales experience",
+      "check": {
+        "type": "min_years",
+        "min_years": 2,
+        "terms": [
+          "sales",
+          "business development",
+          "account manager"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R5",
+      "kind": "skill",
+      "priority": "preferred",
+      "text": "Managing a pipeline in a CRM system",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "CRM",
+          "Salesforce",
+          "HubSpot"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R6",
+      "kind": "education",
+      "priority": "preferred",
+      "text": "Bachelor's degree in business or marketing",
+      "check": {
+        "type": "min_degree",
+        "min_degree": "bachelor",
+        "terms": [
+          "business",
+          "marketing",
+          "commerce",
+          "BBA",
+          "management"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R7",
+      "kind": "language",
+      "priority": "preferred",
+      "text": "Fluent English",
+      "check": {
+        "type": "language",
+        "language": "English",
+        "min_level": "fluent"
+      }
+    }
+  ]
+}

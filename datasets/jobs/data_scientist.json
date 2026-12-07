@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "job_id": "data_scientist",
+  "title": "Data Scientist",
+  "description": "Turn business data into predictive models and clear recommendations.",
+  "source": "team_written",
+  "provenance_note": "Written for this project (drafted with an AI coding assistant, to be reviewed by the team). Not a real vacancy.",
+  "job_family": "ENGINEERING",
+  "requirements": [
+    {
+      "requirement_id": "R1",
+      "kind": "skill",
+      "priority": "required",
+      "text": "Data analysis programming in Python or R",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "Python",
+          "R programming",
+          "RStudio"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R2",
+      "kind": "responsibility",
+      "priority": "required",
+      "text": "Building and evaluating machine learning models for prediction or classification"
+    },
+    {
+      "requirement_id": "R3",
+      "kind": "domain",
+      "priority": "required",
+      "text": "Applying statistics to analyse data and test hypotheses"
+    },
+    {
+      "requirement_id": "R4",
+      "kind": "skill",
+      "priority": "required",
+      "text": "Querying databases with SQL",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "SQL"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R5",
+      "kind": "education",
+      "priority": "required",
+      "text": "Bachelor's degree in a quantitative field such as statistics, mathematics or computer science",
+      "check": {
+        "type": "min_degree",
+        "min_degree": "bachelor",
+        "terms": [
+          "statistics",
+          "mathematics",
+          "computer",
+          "data",
+          "engineering",
+          "economics",
+          "physics",
+          "software"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R6",
+      "kind": "skill",
+      "priority": "preferred",
+      "text": "Presenting results with dashboards and data visualisation",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "Tableau",
+          "Power BI",
+          "Matplotlib",
+          "Seaborn"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R7",
+      "kind": "skill",
+      "priority": "preferred",
+      "text": "Machine learning libraries such as scikit-learn, TensorFlow or PyTorch",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "scikit-learn",
+          "TensorFlow",
+          "PyTorch"
+        ]
+      }
+    }
+  ]
+}

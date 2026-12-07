@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "job_id": "hr_specialist",
+  "title": "Human Resources Specialist",
+  "description": "Run recruitment and support employees across the organisation.",
+  "source": "team_written",
+  "provenance_note": "Written for this project (drafted with an AI coding assistant, to be reviewed by the team). Not a real vacancy.",
+  "job_family": "HR",
+  "requirements": [
+    {
+      "requirement_id": "R1",
+      "kind": "responsibility",
+      "priority": "required",
+      "text": "Managing recruitment from job posting and interviews to onboarding"
+    },
+    {
+      "requirement_id": "R2",
+      "kind": "responsibility",
+      "priority": "required",
+      "text": "Handling employee relations and workplace grievances"
+    },
+    {
+      "requirement_id": "R3",
+      "kind": "domain",
+      "priority": "required",
+      "text": "Applying HR policies and employment law"
+    },
+    {
+      "requirement_id": "R4",
+      "kind": "experience",
+      "priority": "required",
+      "text": "At least 2 years of human resources experience",
+      "check": {
+        "type": "min_years",
+        "min_years": 2,
+        "terms": [
+          "HR",
+          "human resources",
+          "recruiter",
+          "recruitment",
+          "talent"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R5",
+      "kind": "education",
+      "priority": "required",
+      "text": "Bachelor's degree in human resources, business or a related field",
+      "check": {
+        "type": "min_degree",
+        "min_degree": "bachelor",
+        "terms": [
+          "human resources",
+          "human resource",
+          "HR",
+          "business",
+          "management",
+          "psychology"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R6",
+      "kind": "skill",
+      "priority": "preferred",
+      "text": "Administering payroll and employee benefits",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "payroll",
+          "benefits"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R7",
+      "kind": "skill",
+      "priority": "preferred",
+      "text": "Using an HR information system",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "HRIS",
+          "Workday",
+          "SuccessFactors",
+          "BambooHR"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R8",
+      "kind": "language",
+      "priority": "preferred",
+      "text": "Fluent English",
+      "check": {
+        "type": "language",
+        "language": "English",
+        "min_level": "fluent"
+      }
+    }
+  ]
+}

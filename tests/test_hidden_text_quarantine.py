@@ -257,4 +257,26 @@ def test_original_sample_cv_is_untracked_and_only_synthetic_pdfs_are_tracked() -
 
     assert git("ls-files", "--error-unmatch", "datasets/raw/sample_cv.pdf").returncode != 0
     tracked_pdfs = [name for name in git("ls-files").stdout.splitlines() if name.lower().endswith(".pdf")]
-    assert all(re.fullmatch(r"datasets/samples/synthetic_[a-z_]+\.pdf", name) for name in tracked_pdfs)
+    # A matching demo CV is allowed only if the fictional generator actually produces it.
+    demo = {f"datasets/samples/matching/{name}.pdf" for name in load_matching_generator().CVS}
+    assert all(re.fullmatch(r"datasets/samples/synthetic_[a-z_]+\.pdf", name) or name in demo for name in tracked_pdfs)
+
+
+def load_matching_generator():
+    spec = importlib.util.spec_from_file_location("make_matching_cvs", SAMPLES / "matching" / "make_matching_cvs.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_committed_matching_demo_pdfs_contain_exactly_the_fictional_text(tmp_path: Path) -> None:
+    """Guards against a real CV being saved under a demo file name."""
+    generator = load_matching_generator()
+    committed = sorted(path.stem for path in (SAMPLES / "matching").glob("*.pdf"))
+
+    assert committed == sorted(generator.CVS)
+    for name in committed:
+        rebuilt = generator.build(name, tmp_path / f"{name}.pdf")
+        assert [b.text for b in extract_text_blocks(rebuilt)] == [
+            b.text for b in extract_text_blocks(SAMPLES / "matching" / f"{name}.pdf")
+        ], name

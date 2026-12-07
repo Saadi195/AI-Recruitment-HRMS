@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "job_id": "graphic_designer",
+  "title": "Graphic Designer",
+  "description": "Create visual material for marketing campaigns and the brand.",
+  "source": "team_written",
+  "provenance_note": "Written for this project (drafted with an AI coding assistant, to be reviewed by the team). Not a real vacancy.",
+  "job_family": "DESIGNER",
+  "requirements": [
+    {
+      "requirement_id": "R1",
+      "kind": "responsibility",
+      "priority": "required",
+      "text": "Designing marketing materials and brand identity"
+    },
+    {
+      "requirement_id": "R2",
+      "kind": "skill",
+      "priority": "required",
+      "text": "Adobe design tools such as Photoshop, Illustrator or InDesign",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "Photoshop",
+          "Illustrator",
+          "InDesign",
+          "Adobe"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R3",
+      "kind": "domain",
+      "priority": "required",
+      "text": "Strong sense of typography, colour and layout"
+    },
+    {
+      "requirement_id": "R4",
+      "kind": "experience",
+      "priority": "required",
+      "text": "At least 2 years of design experience",
+      "check": {
+        "type": "min_years",
+        "min_years": 2,
+        "terms": [
+          "designer",
+          "design"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R5",
+      "kind": "skill",
+      "priority": "preferred",
+      "text": "Interface and web design, for example with Figma",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "Figma",
+          "UI",
+          "UX",
+          "web design"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R6",
+      "kind": "skill",
+      "priority": "preferred",
+      "text": "A portfolio of previous design work",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "portfolio"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R7",
+      "kind": "education",
+      "priority": "preferred",
+      "text": "Degree or diploma in design or fine arts",
+      "check": {
+        "type": "min_degree",
+        "min_degree": "diploma",
+        "terms": [
+          "design",
+          "fine arts",
+          "visual arts",
+          "multimedia"
+        ]
+      }
+    }
+  ]
+}

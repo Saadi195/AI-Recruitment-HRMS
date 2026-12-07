@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "job_id": "registered_nurse",
+  "title": "Registered Nurse",
+  "description": "Provide safe nursing care on a hospital ward.",
+  "source": "team_written",
+  "provenance_note": "Written for this project (drafted with an AI coding assistant, to be reviewed by the team). Not a real vacancy.",
+  "job_family": "HEALTHCARE",
+  "requirements": [
+    {
+      "requirement_id": "R1",
+      "kind": "responsibility",
+      "priority": "required",
+      "text": "Assessing patients and planning their nursing care"
+    },
+    {
+      "requirement_id": "R2",
+      "kind": "responsibility",
+      "priority": "required",
+      "text": "Administering medication and recording observations"
+    },
+    {
+      "requirement_id": "R3",
+      "kind": "certification",
+      "priority": "required",
+      "text": "Registered nurse licence",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "registered nurse",
+          "RN license",
+          "RN licence",
+          "nursing license",
+          "nursing licence"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R4",
+      "kind": "education",
+      "priority": "required",
+      "text": "Diploma or degree in nursing",
+      "check": {
+        "type": "min_degree",
+        "min_degree": "diploma",
+        "terms": [
+          "nursing"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R5",
+      "kind": "experience",
+      "priority": "required",
+      "text": "At least 2 years of clinical nursing experience",
+      "check": {
+        "type": "min_years",
+        "min_years": 2,
+        "terms": [
+          "nurse",
+          "nursing",
+          "clinical",
+          "ward",
+          "hospital"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R6",
+      "kind": "certification",
+      "priority": "preferred",
+      "text": "Life support certification such as BLS or ACLS",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "BLS",
+          "ACLS",
+          "CPR"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R7",
+      "kind": "skill",
+      "priority": "preferred",
+      "text": "Using electronic health record systems",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "EHR",
+          "EMR",
+          "Epic"
+        ]
+      }
+    }
+  ]
+}

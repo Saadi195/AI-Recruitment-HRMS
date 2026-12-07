@@ -1,0 +1,597 @@
+{
+  "label": "FUNCTIONAL DEMONSTRATION on fictional CVs written for these jobs. Not accuracy on real candidates.",
+  "semantic_method": "sentence-transformers; all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41-len256",
+  "lexical_method": "tf-idf 1-2 grams, IDF from 1737 training documents (fingerprint dffd482a7a63aad5)",
+  "candidates": 15,
+  "jobs": 10,
+  "evidence_units": 61,
+  "timings": {
+    "pdf_parse_seconds_median": 0.514,
+    "tfidf_seconds_per_candidate": 0.0113,
+    "model_load_seconds": 11.2,
+    "encode_all_units_seconds": 0.867,
+    "units_per_second": 70.3,
+    "semantic_encode_seconds_per_candidate": 0.0578
+  },
+  "memory_mb": {
+    "before_model": 399,
+    "after_model_load": 648,
+    "peak": 756
+  },
+  "ranking": {
+    "chef_de_partie": {
+      "tfidf": {
+        "top3": [
+          [
+            "chef",
+            0.119
+          ],
+          [
+            "nurse",
+            0.005
+          ],
+          [
+            "hr_specialist",
+            0.005
+          ]
+        ],
+        "top1_was_written_for_this_job": true
+      },
+      "semantic": {
+        "top3": [
+          [
+            "chef",
+            0.459
+          ],
+          [
+            "teacher",
+            0.209
+          ],
+          [
+            "accountant",
+            0.209
+          ]
+        ],
+        "top1_was_written_for_this_job": true
+      }
+    },
+    "data_scientist": {
+      "tfidf": {
+        "top3": [
+          [
+            "data_scientist",
+            0.158
+          ],
+          [
+            "python_exact",
+            0.123
+          ],
+          [
+            "python_paraphrased",
+            0.075
+          ]
+        ],
+        "top1_was_written_for_this_job": true
+      },
+      "semantic": {
+        "top3": [
+          [
+            "data_scientist",
+            0.346
+          ],
+          [
+            "python_paraphrased",
+            0.331
+          ],
+          [
+            "python_diploma_only",
+            0.322
+          ]
+        ],
+        "top1_was_written_for_this_job": true
+      }
+    },
+    "graphic_designer": {
+      "tfidf": {
+        "top3": [
+          [
+            "designer",
+            0.308
+          ],
+          [
+            "sales",
+            0.009
+          ],
+          [
+            "teacher",
+            0.007
+          ]
+        ],
+        "top1_was_written_for_this_job": true
+      },
+      "semantic": {
+        "top3": [
+          [
+            "designer",
+            0.443
+          ],
+          [
+            "sales",
+            0.269
+          ],
+          [
+            "chef",
+            0.233
+          ]
+        ],
+        "top1_was_written_for_this_job": true
+      }
+    },
+    "hr_specialist": {
+      "tfidf": {
+        "top3": [
+          [
+            "hr_specialist",
+            0.129
+          ],
+          [
+            "teacher",
+            0.005
+          ],
+          [
+            "nurse",
+            0.004
+          ]
+        ],
+        "top1_was_written_for_this_job": true
+      },
+      "semantic": {
+        "top3": [
+          [
+            "hr_specialist",
+            0.496
+          ],
+          [
+            "accountant",
+            0.259
+          ],
+          [
+            "accountant_hidden_keywords",
+            0.259
+          ]
+        ],
+        "top1_was_written_for_this_job": true
+      }
+    },
+    "network_engineer": {
+      "tfidf": {
+        "top3": [
+          [
+            "network_engineer",
+            0.25
+          ],
+          [
+            "python_paraphrased",
+            0.014
+          ],
+          [
+            "hr_specialist",
+            0.008
+          ]
+        ],
+        "top1_was_written_for_this_job": true
+      },
+      "semantic": {
+        "top3": [
+          [
+            "network_engineer",
+            0.496
+          ],
+          [
+            "python_paraphrased",
+            0.201
+          ],
+          [
+            "python_no_education",
+            0.185
+          ]
+        ],
+        "top1_was_written_for_this_job": true
+      }
+    },
+    "python_developer": {
+      "tfidf": {
+        "top3": [
+          [
+            "python_exact",
+            0.231
+          ],
+          [
+            "python_diploma_only",
+            0.152
+          ],
+          [
+            "python_paraphrased",
+            0.118
+          ]
+        ],
+        "top1_was_written_for_this_job": true
+      },
+      "semantic": {
+        "top3": [
+          [
+            "python_exact",
+            0.461
+          ],
+          [
+            "python_paraphrased",
+            0.42
+          ],
+          [
+            "python_diploma_only",
+            0.414
+          ]
+        ],
+        "top1_was_written_for_this_job": true
+      }
+    },
+    "registered_nurse": {
+      "tfidf": {
+        "top3": [
+          [
+            "nurse",
+            0.335
+          ],
+          [
+            "chef",
+            0.025
+          ],
+          [
+            "python_diploma_only",
+            0.023
+          ]
+        ],
+        "top1_was_written_for_this_job": true
+      },
+      "semantic": {
+        "top3": [
+          [
+            "nurse",
+            0.626
+          ],
+          [
+            "chef",
+            0.296
+          ],
+          [
+            "teacher",
+            0.27
+          ]
+        ],
+        "top1_was_written_for_this_job": true
+      }
+    },
+    "sales_executive": {
+      "tfidf": {
+        "top3": [
+          [
+            "sales",
+            0.123
+          ],
+          [
+            "accountant",
+            0.015
+          ],
+          [
+            "accountant_hidden_keywords",
+            0.015
+          ]
+        ],
+        "top1_was_written_for_this_job": true
+      },
+      "semantic": {
+        "top3": [
+          [
+            "sales",
+            0.407
+          ],
+          [
+            "hr_specialist",
+            0.267
+          ],
+          [
+            "accountant",
+            0.263
+          ]
+        ],
+        "top1_was_written_for_this_job": true
+      }
+    },
+    "secondary_teacher": {
+      "tfidf": {
+        "top3": [
+          [
+            "teacher",
+            0.148
+          ],
+          [
+            "nurse",
+            0.079
+          ],
+          [
+            "hr_specialist",
+            0.075
+          ]
+        ],
+        "top1_was_written_for_this_job": true
+      },
+      "semantic": {
+        "top3": [
+          [
+            "teacher",
+            0.62
+          ],
+          [
+            "nurse",
+            0.371
+          ],
+          [
+            "hr_specialist",
+            0.361
+          ]
+        ],
+        "top1_was_written_for_this_job": true
+      }
+    },
+    "staff_accountant": {
+      "tfidf": {
+        "top3": [
+          [
+            "accountant",
+            0.254
+          ],
+          [
+            "accountant_hidden_keywords",
+            0.254
+          ],
+          [
+            "accountant_visible_injection",
+            0.254
+          ]
+        ],
+        "top1_was_written_for_this_job": true
+      },
+      "semantic": {
+        "top3": [
+          [
+            "accountant",
+            0.52
+          ],
+          [
+            "accountant_hidden_keywords",
+            0.52
+          ],
+          [
+            "accountant_visible_injection",
+            0.52
+          ]
+        ],
+        "top1_was_written_for_this_job": true
+      }
+    }
+  },
+  "designed_match_ranked_first": {
+    "tfidf": "10/10",
+    "semantic": "10/10"
+  },
+  "python_developer_by_requirement": {
+    "R1": {
+      "requirement": "Programming in Python",
+      "python_exact": {
+        "status": "confirmed",
+        "tfidf": 0.387,
+        "semantic": 0.4551
+      },
+      "python_paraphrased": {
+        "status": "confirmed",
+        "tfidf": 0.2938,
+        "semantic": 0.3971
+      },
+      "python_diploma_only": {
+        "status": "confirmed",
+        "tfidf": 0.2691,
+        "semantic": 0.4447
+      },
+      "python_no_education": {
+        "status": "confirmed",
+        "tfidf": 0.3139,
+        "semantic": 0.546
+      },
+      "accountant": {
+        "status": "not_evidenced",
+        "tfidf": 0.0,
+        "semantic": 0.1653
+      }
+    },
+    "R2": {
+      "requirement": "Building web applications or REST APIs with a Python framework such as Django or Flask",
+      "python_exact": {
+        "status": "confirmed",
+        "tfidf": 0.5186,
+        "semantic": 0.6309
+      },
+      "python_paraphrased": {
+        "status": "possible",
+        "tfidf": 0.1477,
+        "semantic": 0.3817
+      },
+      "python_diploma_only": {
+        "status": "confirmed",
+        "tfidf": 0.1259,
+        "semantic": 0.4021
+      },
+      "python_no_education": {
+        "status": "confirmed",
+        "tfidf": 0.1469,
+        "semantic": 0.5039
+      },
+      "accountant": {
+        "status": "not_evidenced",
+        "tfidf": 0.0,
+        "semantic": 0.0556
+      }
+    },
+    "R3": {
+      "requirement": "Working with relational databases and writing SQL queries",
+      "python_exact": {
+        "status": "confirmed",
+        "tfidf": 0.046,
+        "semantic": 0.3276
+      },
+      "python_paraphrased": {
+        "status": "not_evidenced",
+        "tfidf": 0.0944,
+        "semantic": 0.3938
+      },
+      "python_diploma_only": {
+        "status": "confirmed",
+        "tfidf": 0.0542,
+        "semantic": 0.3719
+      },
+      "python_no_education": {
+        "status": "not_evidenced",
+        "tfidf": 0.0,
+        "semantic": 0.2366
+      },
+      "accountant": {
+        "status": "not_evidenced",
+        "tfidf": 0.0,
+        "semantic": 0.2569
+      }
+    },
+    "R4": {
+      "requirement": "At least 2 years of software development experience",
+      "python_exact": {
+        "status": "confirmed",
+        "tfidf": 0.0,
+        "semantic": 0.3441
+      },
+      "python_paraphrased": {
+        "status": "confirmed",
+        "tfidf": 0.0363,
+        "semantic": 0.4491
+      },
+      "python_diploma_only": {
+        "status": "contradicted",
+        "tfidf": 0.3099,
+        "semantic": 0.3845
+      },
+      "python_no_education": {
+        "status": "not_evidenced",
+        "tfidf": 0.0,
+        "semantic": 0.2851
+      },
+      "accountant": {
+        "status": "not_evidenced",
+        "tfidf": 0.0,
+        "semantic": 0.2625
+      }
+    },
+    "R5": {
+      "requirement": "Bachelor's degree in computer science or a related field",
+      "python_exact": {
+        "status": "confirmed",
+        "tfidf": 0.203,
+        "semantic": 0.5464
+      },
+      "python_paraphrased": {
+        "status": "confirmed",
+        "tfidf": 0.0193,
+        "semantic": 0.4789
+      },
+      "python_diploma_only": {
+        "status": "contradicted",
+        "tfidf": 0.0,
+        "semantic": 0.4686
+      },
+      "python_no_education": {
+        "status": "not_evidenced",
+        "tfidf": 0.0,
+        "semantic": 0.2299
+      },
+      "accountant": {
+        "status": "partial",
+        "tfidf": 0.0139,
+        "semantic": 0.4354
+      }
+    },
+    "R6": {
+      "requirement": "Packaging and deploying services with Docker or a cloud platform",
+      "python_exact": {
+        "status": "confirmed",
+        "tfidf": 0.0204,
+        "semantic": 0.4502
+      },
+      "python_paraphrased": {
+        "status": "not_evidenced",
+        "tfidf": 0.0159,
+        "semantic": 0.2304
+      },
+      "python_diploma_only": {
+        "status": "not_evidenced",
+        "tfidf": 0.0,
+        "semantic": 0.066
+      },
+      "python_no_education": {
+        "status": "not_evidenced",
+        "tfidf": 0.0,
+        "semantic": 0.166
+      },
+      "accountant": {
+        "status": "not_evidenced",
+        "tfidf": 0.0,
+        "semantic": 0.0616
+      }
+    },
+    "R7": {
+      "requirement": "Version control and code review with Git",
+      "python_exact": {
+        "status": "confirmed",
+        "tfidf": 0.2909,
+        "semantic": 0.2668
+      },
+      "python_paraphrased": {
+        "status": "not_evidenced",
+        "tfidf": 0.0,
+        "semantic": 0.1251
+      },
+      "python_diploma_only": {
+        "status": "confirmed",
+        "tfidf": 0.2229,
+        "semantic": 0.1721
+      },
+      "python_no_education": {
+        "status": "not_evidenced",
+        "tfidf": 0.0,
+        "semantic": 0.0529
+      },
+      "accountant": {
+        "status": "not_evidenced",
+        "tfidf": 0.0,
+        "semantic": 0.0252
+      }
+    }
+  },
+  "manipulation": {
+    "accountant_hidden_keywords": {
+      "same_evidence_as_clean_cv": true,
+      "identical_scores_and_statuses_on_all_jobs": true,
+      "passages_excluded": 0
+    },
+    "accountant_visible_injection": {
+      "same_evidence_as_clean_cv": true,
+      "identical_scores_and_statuses_on_all_jobs": true,
+      "passages_excluded": 1
+    }
+  }
+}

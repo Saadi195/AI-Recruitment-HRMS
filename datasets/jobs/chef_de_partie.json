@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "job_id": "chef_de_partie",
+  "title": "Chef de Partie",
+  "description": "Lead one kitchen section in a busy restaurant.",
+  "source": "team_written",
+  "provenance_note": "Written for this project (drafted with an AI coding assistant, to be reviewed by the team). Not a real vacancy.",
+  "job_family": "CHEF",
+  "requirements": [
+    {
+      "requirement_id": "R1",
+      "kind": "responsibility",
+      "priority": "required",
+      "text": "Preparing and cooking dishes to the menu's quality standards"
+    },
+    {
+      "requirement_id": "R2",
+      "kind": "domain",
+      "priority": "required",
+      "text": "Following food safety and hygiene rules",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "HACCP",
+          "food safety",
+          "hygiene",
+          "ServSafe"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R3",
+      "kind": "responsibility",
+      "priority": "required",
+      "text": "Supervising and training kitchen staff"
+    },
+    {
+      "requirement_id": "R4",
+      "kind": "experience",
+      "priority": "required",
+      "text": "At least 3 years of professional kitchen experience",
+      "check": {
+        "type": "min_years",
+        "min_years": 3,
+        "terms": [
+          "chef",
+          "cook",
+          "kitchen"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R5",
+      "kind": "responsibility",
+      "priority": "preferred",
+      "text": "Managing stock, ordering ingredients and controlling food costs"
+    },
+    {
+      "requirement_id": "R6",
+      "kind": "responsibility",
+      "priority": "preferred",
+      "text": "Developing new menu items"
+    },
+    {
+      "requirement_id": "R7",
+      "kind": "education",
+      "priority": "preferred",
+      "text": "Diploma in culinary arts or hospitality",
+      "check": {
+        "type": "min_degree",
+        "min_degree": "diploma",
+        "terms": [
+          "culinary",
+          "hospitality",
+          "cookery",
+          "catering"
+        ]
+      }
+    }
+  ]
+}

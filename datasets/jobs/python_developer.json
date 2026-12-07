@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "job_id": "python_developer",
+  "title": "Python Backend Developer",
+  "description": "Build and maintain web services and APIs for an internal product team.",
+  "source": "team_written",
+  "provenance_note": "Written for this project (drafted with an AI coding assistant, to be reviewed by the team). Not a real vacancy.",
+  "job_family": "INFORMATION-TECHNOLOGY",
+  "requirements": [
+    {
+      "requirement_id": "R1",
+      "kind": "skill",
+      "priority": "required",
+      "text": "Programming in Python",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "Python"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R2",
+      "kind": "skill",
+      "priority": "required",
+      "text": "Building web applications or REST APIs with a Python framework such as Django or Flask",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "Django",
+          "Flask",
+          "FastAPI"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R3",
+      "kind": "skill",
+      "priority": "required",
+      "text": "Working with relational databases and writing SQL queries",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "SQL",
+          "PostgreSQL",
+          "MySQL",
+          "SQLite"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R4",
+      "kind": "experience",
+      "priority": "required",
+      "text": "At least 2 years of software development experience",
+      "check": {
+        "type": "min_years",
+        "min_years": 2,
+        "terms": [
+          "developer",
+          "development",
+          "software",
+          "engineer"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R5",
+      "kind": "education",
+      "priority": "required",
+      "text": "Bachelor's degree in computer science or a related field",
+      "check": {
+        "type": "min_degree",
+        "min_degree": "bachelor",
+        "terms": [
+          "computer",
+          "computing",
+          "software",
+          "information technology",
+          "engineering"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R6",
+      "kind": "skill",
+      "priority": "preferred",
+      "text": "Packaging and deploying services with Docker or a cloud platform",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "Docker",
+          "Kubernetes",
+          "AWS",
+          "Azure"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R7",
+      "kind": "skill",
+      "priority": "preferred",
+      "text": "Version control and code review with Git",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "Git",
+          "GitHub",
+          "GitLab"
+        ]
+      }
+    }
+  ]
+}

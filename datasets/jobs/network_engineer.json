@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "job_id": "network_engineer",
+  "title": "Network Engineer",
+  "description": "Design, run and troubleshoot the company's wired and wireless networks.",
+  "source": "team_written",
+  "provenance_note": "Written for this project (drafted with an AI coding assistant, to be reviewed by the team). Not a real vacancy.",
+  "job_family": "INFORMATION-TECHNOLOGY",
+  "requirements": [
+    {
+      "requirement_id": "R1",
+      "kind": "responsibility",
+      "priority": "required",
+      "text": "Configuring and maintaining routers and switches"
+    },
+    {
+      "requirement_id": "R2",
+      "kind": "skill",
+      "priority": "required",
+      "text": "Knowledge of TCP/IP, VLANs and routing protocols such as OSPF or BGP",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "TCP/IP",
+          "VLAN",
+          "VLANs",
+          "OSPF",
+          "BGP"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R3",
+      "kind": "skill",
+      "priority": "required",
+      "text": "Securing networks with firewalls and VPNs",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "firewall",
+          "firewalls",
+          "VPN",
+          "VPNs"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R4",
+      "kind": "experience",
+      "priority": "required",
+      "text": "At least 3 years of network administration or engineering experience",
+      "check": {
+        "type": "min_years",
+        "min_years": 3,
+        "terms": [
+          "network",
+          "infrastructure"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R5",
+      "kind": "certification",
+      "priority": "preferred",
+      "text": "Networking certification such as CCNA, CCNP or Network+",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "CCNA",
+          "CCNP",
+          "Network+"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R6",
+      "kind": "responsibility",
+      "priority": "preferred",
+      "text": "Monitoring network performance and resolving outages"
+    },
+    {
+      "requirement_id": "R7",
+      "kind": "education",
+      "priority": "preferred",
+      "text": "Diploma or degree in IT, computer science or telecommunications",
+      "check": {
+        "type": "min_degree",
+        "min_degree": "diploma",
+        "terms": [
+          "IT",
+          "information technology",
+          "computer",
+          "computing",
+          "networking",
+          "telecommunication",
+          "telecommunications"
+        ]
+      }
+    }
+  ]
+}

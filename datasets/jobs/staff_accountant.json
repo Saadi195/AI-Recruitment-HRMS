@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "job_id": "staff_accountant",
+  "title": "Staff Accountant",
+  "description": "Keep the books accurate and close each month on time.",
+  "source": "team_written",
+  "provenance_note": "Written for this project (drafted with an AI coding assistant, to be reviewed by the team). Not a real vacancy.",
+  "job_family": "ACCOUNTANT",
+  "requirements": [
+    {
+      "requirement_id": "R1",
+      "kind": "responsibility",
+      "priority": "required",
+      "text": "Preparing financial statements and performing month-end closing"
+    },
+    {
+      "requirement_id": "R2",
+      "kind": "skill",
+      "priority": "required",
+      "text": "Account reconciliations, accounts payable and accounts receivable",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "reconciliation",
+          "reconciliations",
+          "accounts payable",
+          "accounts receivable"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R3",
+      "kind": "education",
+      "priority": "required",
+      "text": "Bachelor's degree in accounting or finance",
+      "check": {
+        "type": "min_degree",
+        "min_degree": "bachelor",
+        "terms": [
+          "accounting",
+          "accountancy",
+          "finance",
+          "commerce"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R4",
+      "kind": "experience",
+      "priority": "required",
+      "text": "At least 3 years of accounting experience",
+      "check": {
+        "type": "min_years",
+        "min_years": 3,
+        "terms": [
+          "accountant",
+          "accounting",
+          "audit",
+          "accounts"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R5",
+      "kind": "domain",
+      "priority": "preferred",
+      "text": "Knowledge of tax compliance and auditing"
+    },
+    {
+      "requirement_id": "R6",
+      "kind": "skill",
+      "priority": "preferred",
+      "text": "Accounting software such as SAP, QuickBooks, Oracle or Xero",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "SAP",
+          "QuickBooks",
+          "Oracle",
+          "Xero",
+          "Tally"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R7",
+      "kind": "skill",
+      "priority": "preferred",
+      "text": "Advanced spreadsheet skills in Excel",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "Excel"
+        ]
+      }
+    },
+    {
+      "requirement_id": "R8",
+      "kind": "certification",
+      "priority": "preferred",
+      "text": "Professional accounting qualification such as ACCA, CPA or CMA",
+      "check": {
+        "type": "keywords",
+        "terms": [
+          "ACCA",
+          "CPA",
+          "CMA",
+          "Chartered Accountant"
+        ]
+      }
+    }
+  ]
+}
