@@ -79,6 +79,13 @@ unchanged. Run tests in both: the main one skips the real-model file, `.venv-sbe
 
 ## Rules
 
+Team workflow
+- Two students take turns on `main`: fetch and integrate the other person's commits before starting;
+  after a finished, tested piece of work, commit and push to `main` so the other can continue.
+- Never force-push or otherwise discard the other person's commits without telling the user first.
+- "Everything" in a push means code and docs only: never datasets, resumes, labels with resume text,
+  models or environments.
+
 Workflow
 - Implement only what is requested; small, testable changes; do not touch unrelated modules.
 - Explain the plan and list files to change before editing. Ask before adding dependencies,

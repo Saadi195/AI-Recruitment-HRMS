@@ -32,6 +32,39 @@ whether a person suits a job and must not be used as an automated hiring decisio
 | Weighted scoring and ranking, fairness audit, report documents, Laya | **Not started** |
 | Django / PostgreSQL backend, Next.js frontend | **Not started** |
 
+## Working together: read this after you pull
+
+We both work on `main`: **pull before you start, push when you finish.**
+
+```powershell
+git pull
+```
+
+If Git says local changes would be overwritten, do not delete anything: commit or stash first.
+
+Git holds all the code, tests, job files, fictional CVs, reports and docs. It does **not** hold the
+dataset, trained models or environments (this repository is public and the resumes are real
+people's). Recreate them once, on your own computer:
+
+```powershell
+pip install -r requirements.txt                       # in your .venv
+# put Resume.csv at datasets\raw\Resume.csv (datasets\raw\Resume\Resume.csv also works)
+python run_training_pipeline.py --dataset datasets/raw/Resume.csv   # classifier model + splits
+python run_match.py fit-tfidf                         # word statistics for matching
+
+# optional: semantic matching
+py -m venv .venv-sbert
+.venv-sbert\Scripts\python.exe -m pip install -r requirements.txt -r requirements-sbert.txt
+.venv-sbert\Scripts\python.exe download_sbert_model.py
+
+# optional: the 30 pairs to annotate (needs the dataset zip with the resume PDFs)
+python run_match.py pilot --archive path\to\archive.zip
+```
+
+Notes: the training run also rewrites the files in `evaluation/` (same numbers, new timings), so do
+not commit those changes unless the results really changed. The semantic-matching versions were
+verified on Python 3.14.5; on 3.12 they have not been run.
+
 ## Setup (Windows)
 
 You need Python 3.14, Git and Tesseract OCR.
