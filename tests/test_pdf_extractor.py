@@ -63,6 +63,8 @@ def test_command_line_entry_point_prints_extracted_text(
     pdf_path = tmp_path / "cv.pdf"
     create_pdf(pdf_path, ["Command line output"])
 
-    main([str(pdf_path)])
+    # Printing raw CV text is now an explicit opt-in (--show-text); see
+    # test_command_line_default_prints_only_a_summary for the privacy-safe default.
+    main([str(pdf_path), "--show-text"])
 
     assert capsys.readouterr().out == "Command line output\n"

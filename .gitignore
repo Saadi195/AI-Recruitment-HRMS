@@ -1,11 +1,92 @@
+# --- Python environments and caches ---
 .venv/
+.venv-*/
+venv/
+env/
 __pycache__/
 .pytest_cache/
+.ipynb_checkpoints/
 *.py[cod]
-datasets/raw/
+*.egg-info/
+
+# --- Secrets and credentials (never commit these) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+*secret*.json
+service-account*.json
+
+# --- Datasets: raw CVs/resumes and everything derived from them may contain personal data ---
+datasets/raw/*
+!datasets/raw/.gitkeep
 datasets/processed/
 datasets/splits/
-models/*.joblib
+datasets/annotated/
+# Tabular data files are private by default (datasets, splits, per-candidate results) ...
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.parquet
+*.feather
+# ... except AGGREGATE model comparison reports. Only files in evaluation/reports/ named
+# model_comparison*.csv or *_aggregate.csv may be tracked. Aggregate = metrics per model or
+# per category (accuracy, F1, confusion-matrix counts), never one row per candidate/CV.
+!evaluation/reports/model_comparison*.csv
+!evaluation/reports/*_aggregate.csv
+# Per-category metrics written by run_training_pipeline.py (one row per category, no candidates).
+!evaluation/reports/classification_report.csv
+# Candidate-level outputs stay private even inside evaluation/reports/ (these come last so
+# they override the exceptions above).
+**/*predictions*
+**/*per_candidate*
+**/*candidate_level*
+**/*misclassified*
+evaluation/predictions/
+
+# --- Uploaded CVs and generated profiles ---
+uploads/
+uploaded_cvs/
+cv_uploads/
+media/
+*_profile.json
+
+# --- Trained model binaries (keep model cards / metrics .json and .md files tracked) ---
+*.joblib
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.onnx
+*.h5
+*.keras
+*.safetensors
+*.ckpt
+*.npy
+*.npz
+
+# --- CV-job matching: downloaded models, fitted word statistics, cached vectors ---
+# The TF-IDF vocabulary and cached embeddings are derived from resume text, so they are private.
+models/sbert/
+models/matching/
+embedding_cache/
+
+# --- Quick (--quick) training smoke-run outputs ---
 models/smoke/
 evaluation/smoke/
 
+# --- Logs and temporary files ---
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

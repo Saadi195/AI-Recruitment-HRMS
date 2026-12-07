@@ -23,6 +23,20 @@ class SecurityFlag(StrictModel):
     evidence: EvidenceReference | None = None
 
 
+class QuarantinedEvidence(StrictModel):
+    """Suspicious text kept ONLY as restricted audit evidence.
+
+    It is never used for skills, cleaned text, classification or scoring.
+    ``confirmed_hidden`` text could not realistically be read by a person (for example
+    white on white). ``needs_review`` text is hard to read but may be legitimate, so a
+    human must decide.
+    """
+
+    status: Literal["confirmed_hidden", "needs_review"]
+    reason: str
+    evidence: EvidenceReference
+
+
 class CandidateIdentity(StrictModel):
     name: str | None = None
     email: str | None = None
@@ -73,6 +87,15 @@ class ScreeningFeatures(StrictModel):
 
 
 class CandidateProfile(StrictModel):
+    """Structured CV profile.
+
+    TRUSTED inputs for classification and scoring: ``screening_features``, ``identity``,
+    ``cleaned_text`` and ``evidence``. They never contain quarantined text.
+
+    AUDIT-ONLY (never use for scoring): ``raw_text`` (everything extracted, including
+    suspicious text), ``quarantined_evidence``, ``unverified_skills`` and ``security_flags``.
+    """
+
     source_file: str
     identity: CandidateIdentity = Field(default_factory=CandidateIdentity)
     screening_features: ScreeningFeatures = Field(default_factory=ScreeningFeatures)
@@ -80,5 +103,7 @@ class CandidateProfile(StrictModel):
     raw_text: str
     cleaned_text: str
     evidence: list[EvidenceReference] = Field(default_factory=list)
+    quarantined_evidence: list[QuarantinedEvidence] = Field(default_factory=list)
+    unverified_skills: list[Skill] = Field(default_factory=list)
     security_flags: list[SecurityFlag] = Field(default_factory=list)
     requires_human_review: bool = True
