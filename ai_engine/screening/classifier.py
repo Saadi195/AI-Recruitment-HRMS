@@ -9,6 +9,8 @@ from pathlib import Path
 import joblib
 import numpy as np
 
+from ai_engine.preprocessing.resume_cleaner import clean_resume_text
+
 
 class ResumeClassifier:
     """Load a trusted local scikit-learn pipeline and predict a professional category."""
@@ -24,7 +26,9 @@ class ResumeClassifier:
         self.metadata = json.loads(metadata_file.read_text(encoding="utf-8")) if metadata_file.is_file() else {}
 
     def predict(self, text: str) -> dict:
-        cleaned = str(text).strip()
+        # Same cleaning as in training (links, e-mails, phone numbers, labelled personal
+        # fields removed), so the model sees input that looks like what it learned from.
+        cleaned = clean_resume_text(text)
         if not cleaned:
             raise ValueError("Resume text must not be empty")
         started = time.perf_counter()

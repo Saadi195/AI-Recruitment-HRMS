@@ -3,46 +3,19 @@
 from __future__ import annotations
 
 import hashlib
-import html
 import json
 import re
-import unicodedata
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import train_test_split
 from sklearn.neighbors import NearestNeighbors
 
+from ai_engine.preprocessing.resume_cleaner import clean_resume_text  # shared with prediction
 from training.inspect_dataset import detect_columns
 
 RANDOM_SEED = 42
-URL_PATTERN = re.compile(r"\b(?:https?://|www\.)\S+", re.IGNORECASE)
-EMAIL_PATTERN = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.IGNORECASE)
-PHONE_CANDIDATE_PATTERN = re.compile(r"(?<!\w)\+?\d[\d().\s-]{6,}\d(?!\w)")
-HTML_PATTERN = re.compile(r"<[^>]+>")
-PRIVATE_LINE_PATTERN = re.compile(
-    r"(?im)^\s*(?:name|date\s+of\s+birth|dob|age|gender|sex|marital\s+status|nationality|religion)\s*[:\-].*$"
-)
-
-
-def _remove_phone(match: re.Match[str]) -> str:
-    value = match.group(0)
-    return " " if sum(character.isdigit() for character in value) >= 9 else value
-
-
-def clean_resume_text(value: object) -> str:
-    """Normalize text and remove reliable personal identifiers from model features."""
-    if value is None or (isinstance(value, float) and np.isnan(value)):
-        return ""
-    text = unicodedata.normalize("NFKC", html.unescape(str(value)))
-    text = HTML_PATTERN.sub(" ", text)
-    text = URL_PATTERN.sub(" ", text)
-    text = EMAIL_PATTERN.sub(" ", text)
-    text = PHONE_CANDIDATE_PATTERN.sub(_remove_phone, text)
-    text = PRIVATE_LINE_PATTERN.sub(" ", text)
-    return re.sub(r"\s+", " ", text).strip()
 
 
 def normalize_label(value: object) -> str:

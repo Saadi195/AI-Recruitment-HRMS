@@ -38,7 +38,7 @@ Random Forest was selected because it had the highest validation macro F1. On th
 ## Reproduction
 
 ```powershell
-cd C:\Users\SYS\FYP\AI-Recruitment-HRMS
+cd AI-Recruitment-HRMS
 .\.venv\Scripts\Activate.ps1
 python -m pytest -q
 python run_training_pipeline.py --dataset datasets/raw/Resume.csv
