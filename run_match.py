@@ -5,6 +5,8 @@
     python run_match.py demo                               # fictional CVs and the 10 job files
     python run_match.py pilot --archive path/to/archive.zip   # empty human-annotation manifest
     python run_match.py annotate-view P001                 # one pair for the annotator (no scores)
+    python run_match.py agreement --a one.jsonl --b two.jsonl   # how much two annotators agree (overall + requirements)
+    python run_match.py evaluate --manifest adjudicated.jsonl   # score the agreed labels (dev pairs; --include-test once)
     python run_match.py evaluate                           # metrics from human labels (if any)
     python run_match.py proxy                              # PROXY experiment (category labels)
 
@@ -29,7 +31,7 @@ from ai_engine.cv_parser.ocr_engine import OCRProcessingError
 from ai_engine.cv_parser.pdf_extractor import PDFValidationError
 from ai_engine.cv_parser.pipeline import process_cv
 from ai_engine.cv_parser.schemas import CandidateProfile, EvidenceReference
-from ai_engine.matching import evaluation, metrics, pilot
+from ai_engine.matching import agreement, evaluation, metrics, pilot
 from ai_engine.matching.embedders import DEFAULT_CACHE_DIR, DEFAULT_SBERT_DIR, CachedEmbedder, HashingEmbedder, SentenceTransformerEmbedder
 from ai_engine.matching.explain import summary_lines
 from ai_engine.matching.jobs import job_as_text, load_job, load_jobs
@@ -222,9 +224,14 @@ def command_pilot(arguments: argparse.Namespace) -> int:
     return 0
 
 
+def manifest_path(arguments: argparse.Namespace) -> Path:
+    """The labels file: ``--manifest`` (for example the adjudicated one), else the pilot's own manifest."""
+    return arguments.manifest or arguments.pilot / pilot.MANIFEST
+
+
 def command_evaluate(arguments: argparse.Namespace) -> int:
-    labels = evaluation.load_labels(arguments.pilot / pilot.MANIFEST)
-    sampling = {row["pair_id"]: row for row in map(json.loads, (arguments.pilot / pilot.SAMPLING).read_text(encoding="utf-8").splitlines()) if row}
+    labels = evaluation.load_labels(manifest_path(arguments))
+    sampling = {row["pair_id"]: row for row in map(json.loads, (arguments.pilot / pilot.SAMPLING).read_text(encoding=evaluation.MANIFEST_ENCODING).splitlines()) if row}
     labelled = [item for item in labels if item.overall_label is not None]
     print(f"{len(labelled)} of {len(labels)} pairs have a human label.")
     if not labelled:
@@ -246,12 +253,82 @@ def command_evaluate(arguments: argparse.Namespace) -> int:
     return 0
 
 
+def kappa_text(value: float | None, status: str) -> str:
+    shown = {"undefined": "not defined", "insufficient_data": "not computed (too few)"}.get(status, str(value))
+    return shown + (" (uninformative, see warning)" if status == "valid_uninformative" else "")
+
+
+def print_requirement_level(block: dict) -> None:
+    """Requirement statuses: counts, agreement, kappa. No requirement ids, no text."""
+    print()
+    print("requirement statuses (met / partial / not_evidenced / contradicted):")
+    print(f"  valid paired requirement annotations: {block['valid_paired_requirement_annotations']} "
+          f"of {block['requirement_slots_in_both_manifests']} slots in both manifests")
+    for kind in ("missing", "invalid"):
+        print(f"  {kind}: " + ", ".join(f"manifest {side.upper()} {block[kind][side]['total']}" for side in ("a", "b")))
+    print(f"  exact agreement: {block['exact_agreement']}")
+    print(f"  unweighted kappa: {kappa_text(block['kappa_unweighted'], block['kappa_status'])}  (no target is defined for this kappa)")
+    if block["kappa_status"] in ("undefined", "insufficient_data"):
+        print(f"    note: {block['kappa_note']}")
+    if block["confusion_matrix_rows_a_columns_b"]:
+        print(f"  confusion matrix (rows = A, columns = B; order: {', '.join(block['categories'])}):")
+        for row in block["confusion_matrix_rows_a_columns_b"]:
+            print(f"    {row}")
+    binary = block["met_versus_other"]
+    print(f"  met versus all other statuses: exact agreement {binary['exact_agreement']}, kappa {kappa_text(binary['kappa'], binary['kappa_status'])}")
+    if binary["kappa_status"] in ("undefined", "insufficient_data"):
+        print(f"    note: {binary['kappa_note']}")
+    for kind in ("missing", "invalid"):
+        for side in ("a", "b"):
+            by_pair = block[kind][side]["by_pair"]
+            if by_pair:
+                print(f"  {kind} in manifest {side.upper()}, by pair: " + ", ".join(f"{pair} ({count})" for pair, count in by_pair.items()))
+    print(f"  note: {block['note']}")
+    for warning in block["warnings"]:
+        print(f"  WARNING: {warning}")
+
+
+def command_agreement(arguments: argparse.Namespace) -> int:
+    """Compare two independently filled manifests. Prints pair ids, label numbers and counts only."""
+    if arguments.report and any(arguments.report.resolve() == path.resolve() for path in (arguments.a, arguments.b)):
+        raise ValueError("--report must not be one of the annotators' manifests")
+    report = agreement.compare_manifests(agreement.read_rows(arguments.a), agreement.read_rows(arguments.b))
+    kappa, status, target = report["kappa_quadratic_weighted"], report["kappa_status"], report["meets_guideline_target"]
+    print(f"valid paired annotations: {report['valid_paired_annotations']} "
+          f"(manifest A: {report['pairs_in_manifest_a']}, manifest B: {report['pairs_in_manifest_b']}, in both: {report['pairs_in_both']})")
+    print(f"exact agreement: {report['exact_agreement']}")
+    shown = {"undefined": "not defined", "insufficient_data": "not computed (too few pairs)"}.get(status, kappa)
+    print(f"quadratic weighted kappa (overall labels): {shown}" + (" (uninformative, see warning)" if status == "valid_uninformative" else ""))
+    if status in ("undefined", "insufficient_data"):
+        print(f"  note: {report['kappa_note']}")
+    if target is not None:
+        print(f"guideline target {report['guideline_target']}: {'MET' if target else 'NOT met'}")
+    disagreements = report["disagreements"]
+    print(f"disagreements: {disagreements['minor']} minor (1 level apart), {disagreements['major']} major (2+ levels apart)")
+    for item in disagreements["items"]:
+        print(f"  {item['pair_id']}: A={item['label_a']} B={item['label_b']} ({item['severity']})")
+    for side in ("a", "b"):
+        for kind in ("incomplete", "invalid"):
+            if report[kind][side]:
+                print(f"{kind} in manifest {side.upper()}: {', '.join(report[kind][side])}")
+    for name, ids in (("only in A", report["only_in_a"]), ("only in B", report["only_in_b"])):
+        if ids:
+            print(f"pair ids {name}: {', '.join(ids)}")
+    for warning in report["warnings"]:
+        print(f"WARNING: {warning}")
+    print_requirement_level(report["requirement_level"])
+    if arguments.report:
+        agreement.write_report(report, arguments.report)
+        print(f"report: {arguments.report}")
+    return 0
+
+
 def command_annotate_view(arguments: argparse.Namespace) -> int:
     """For the human annotator: the job's requirements and the CV's blocks with their ids.
 
     Shows NO system scores or statuses, so that the annotation stays independent.
     """
-    labels = {item.pair_id: item for item in evaluation.load_labels(arguments.pilot / pilot.MANIFEST)}
+    labels = {item.pair_id: item for item in evaluation.load_labels(manifest_path(arguments))}
     if arguments.pair not in labels:
         raise ValueError("no such pair id in the manifest")
     item = labels[arguments.pair]
@@ -346,13 +423,21 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate = commands.add_parser("evaluate")
     evaluate.add_argument("--pilot", type=Path, default=PILOT_DIR)
     evaluate.add_argument("--semantic", choices=semantic_choices, default="auto")
+    evaluate.add_argument("--manifest", type=Path, help="labels file to score instead of <pilot>/pilot_manifest.jsonl, e.g. the adjudicated one")
     evaluate.add_argument("--include-test", action="store_true", help="score the test pairs (do this once, at the end)")
     evaluate.add_argument("--report", type=Path, default=Path("evaluation/reports/matching_human_aggregate.json"))
     evaluate.set_defaults(run=command_evaluate)
 
+    agree = commands.add_parser("agreement", help="agreement between two annotators' manifests (labels are never filled in)")
+    agree.add_argument("--a", type=Path, required=True, help="first annotator's manifest (read only)")
+    agree.add_argument("--b", type=Path, required=True, help="second annotator's manifest (read only)")
+    agree.add_argument("--report", type=Path, help="optional aggregate JSON report; keep it under datasets/annotated/ (ignored by Git)")
+    agree.set_defaults(run=command_agreement)
+
     view = commands.add_parser("annotate-view", help="show one pilot pair to the human annotator")
     view.add_argument("pair")
     view.add_argument("--pilot", type=Path, default=PILOT_DIR)
+    view.add_argument("--manifest", type=Path, help="read the pair from this file (e.g. your own copy) instead of <pilot>/pilot_manifest.jsonl")
     view.set_defaults(run=command_annotate_view)
 
     proxy = commands.add_parser("proxy")

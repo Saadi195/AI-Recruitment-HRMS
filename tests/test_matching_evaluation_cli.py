@@ -232,3 +232,41 @@ def test_annotator_view_shows_blocks_and_requirements_but_no_system_scores(cli, 
     assert "[p1-b" in output.out and "R1 [required]" in output.out and "WARNING" in output.err
     for system_output in ("confirmed", "not_evidenced", "possible", "contradicted", "similarity", "score"):
         assert system_output not in output.out, system_output
+
+
+# ---- byte-order mark (BOM): files saved by some Windows editors start with it -----------------------
+def test_load_labels_reads_manifests_with_and_without_a_bom(tmp_path) -> None:
+    label = PairLabel(pair_id="P001", job_id="staff_accountant", candidate_file="cvs/P001.pdf", overall_label=2)
+    text = label.model_dump_json() + "\n"
+    plain, with_bom = tmp_path / "plain.jsonl", tmp_path / "bom.jsonl"
+    plain.write_bytes(text.encode("utf-8"))
+    with_bom.write_bytes(b"\xef\xbb\xbf" + text.encode("utf-8"))
+
+    assert load_labels(plain) == load_labels(with_bom) == [label]
+
+
+def test_pilot_refuses_to_overwrite_labelled_work_even_when_the_file_has_a_bom(selected, jobs, tmp_path) -> None:
+    pairs, _ = selected
+    pilot.write_pilot(list(jobs.values()), pairs, tmp_path)
+    manifest = tmp_path / pilot.MANIFEST
+    rows = manifest.read_text(encoding="utf-8").splitlines()
+    rows[0] = json.dumps(json.loads(rows[0]) | {"overall_label": 2})
+    manifest.write_bytes(b"\xef\xbb\xbf" + "\n".join(rows).encode("utf-8"))
+    before = manifest.read_bytes()
+
+    with pytest.raises(FileExistsError, match="human labels"):
+        pilot.write_pilot(list(jobs.values()), pairs, tmp_path)
+
+    assert manifest.read_bytes() == before
+
+
+def test_evaluate_accepts_a_manifest_and_a_sampling_file_saved_with_a_bom(cli, selected, jobs, tmp_path, capsys) -> None:
+    pairs, _ = selected
+    pilot.write_pilot(list(jobs.values()), pairs, tmp_path)
+    for name in (pilot.MANIFEST, pilot.SAMPLING):
+        path = tmp_path / name
+        path.write_bytes(b"\xef\xbb\xbf" + path.read_bytes())
+
+    assert cli("evaluate", "--pilot", str(tmp_path), "--report", str(tmp_path / "report.json")) == 0
+
+    assert "0 of 30" in capsys.readouterr().out

@@ -18,6 +18,9 @@ from ai_engine.matching import metrics
 from ai_engine.matching.schemas import MatchResult
 
 LabelSource = Literal["team_annotation", "hr_annotation", "category_proxy", "synthetic"]
+# Manifests are read with "utf-8-sig": it accepts ordinary UTF-8 and also a leading byte-order mark
+# (BOM), which some Windows editors add when an annotator saves the file.
+MANIFEST_ENCODING = "utf-8-sig"
 
 
 class RequirementLabel(BaseModel):
@@ -40,7 +43,7 @@ class PairLabel(BaseModel):
 
 
 def load_labels(path: str | Path) -> list[PairLabel]:
-    lines = Path(path).read_text(encoding="utf-8").splitlines()
+    lines = Path(path).read_text(encoding=MANIFEST_ENCODING).splitlines()
     return [PairLabel.model_validate_json(line) for line in lines if line.strip()]
 
 

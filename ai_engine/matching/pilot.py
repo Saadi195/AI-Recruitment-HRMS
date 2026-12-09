@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from ai_engine.matching.evaluation import PairLabel, RequirementLabel
+from ai_engine.matching.evaluation import MANIFEST_ENCODING, PairLabel, RequirementLabel
 from ai_engine.matching.jobs import job_as_text
 from ai_engine.matching.lexical import TfidfScorer
 from ai_engine.matching.schemas import JobRequirements
@@ -68,7 +68,7 @@ def write_pilot(jobs: list[JobRequirements], pairs: list[dict], output: str | Pa
     output = Path(output)
     manifest = output / MANIFEST
     if manifest.is_file():
-        for line in manifest.read_text(encoding="utf-8").splitlines():
+        for line in manifest.read_text(encoding=MANIFEST_ENCODING).splitlines():
             if line.strip() and json.loads(line).get("overall_label") is not None:
                 raise FileExistsError("the manifest already contains human labels; refusing to overwrite it")
     output.mkdir(parents=True, exist_ok=True)

@@ -73,7 +73,7 @@ Invariants (tests enforce them; do not weaken):
 - The possible-cut-offs are provisional: change them only after calibrating on annotated dev pairs,
   never by looking at the demo CVs or the test pairs.
 
-Commands: `python run_match.py fit-tfidf | match | demo | pilot | annotate-view | evaluate | proxy`.
+Commands: `python run_match.py fit-tfidf | match | demo | pilot | annotate-view | agreement | evaluate | proxy`.
 SBERT needs `.venv-sbert` (`requirements-sbert.txt`, `download_sbert_model.py`); keep `.venv`
 unchanged. Run tests in both: the main one skips the real-model file, `.venv-sbert` runs it.
 
